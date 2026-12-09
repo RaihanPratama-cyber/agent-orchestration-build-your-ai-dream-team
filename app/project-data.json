@@ -1,0 +1,40 @@
+{
+  "projects": [
+    {
+      "name": "Apollo Website Refresh",
+      "owner": "Maya Chen",
+      "status": "On track",
+      "progress": 72,
+      "priority": "High",
+      "dueDate": "2026-12-20",
+      "recentActivity": "Homepage prototype approved by stakeholders."
+    },
+    {
+      "name": "Billing API Migration",
+      "owner": "Jordan Lee",
+      "status": "At risk",
+      "progress": 48,
+      "priority": "High",
+      "dueDate": "2026-12-18",
+      "recentActivity": "Load testing found a latency issue to resolve."
+    },
+    {
+      "name": "Mobile Onboarding",
+      "owner": "Priya Patel",
+      "status": "Blocked",
+      "progress": 31,
+      "priority": "Medium",
+      "dueDate": "2027-01-09",
+      "recentActivity": "Waiting for final legal review of consent copy."
+    },
+    {
+      "name": "Support Knowledge Base",
+      "owner": "Sam Rivera",
+      "status": "On track",
+      "progress": 86,
+      "priority": "Low",
+      "dueDate": "2026-12-15",
+      "recentActivity": "Twenty new help articles were published."
+    }
+  ]
+}
