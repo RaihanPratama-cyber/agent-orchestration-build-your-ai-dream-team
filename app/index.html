@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Pulse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <p class="eyebrow">Team status dashboard</p>
+      <h1>Project Pulse</h1>
+      <p class="subtitle">A quick view of project health, priorities, owners, and recent activity.</p>
+    </header>
+
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Summary</h2>
+      <div class="summary-grid" id="summary-grid">
+        <article class="summary-card"><span class="summary-value" id="total-projects">-</span><span class="summary-label">Total projects</span></article>
+        <article class="summary-card"><span class="summary-value" id="on-track-projects">-</span><span class="summary-label">On track</span></article>
+        <article class="summary-card"><span class="summary-value" id="at-risk-projects">-</span><span class="summary-label">At risk</span></article>
+        <article class="summary-card"><span class="summary-value" id="blocked-projects">-</span><span class="summary-label">Blocked</span></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="activity-heading">
+      <h2 id="activity-heading">Recent activity</h2>
+      <ul class="activity-list" id="activity-list">
+        <li>Loading recent activity from project-data.json...</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <p class="status-message" id="status-message" role="status">Loading projects...</p>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const fallbackProjects = [
+      { name: "Apollo Website Refresh", owner: "Maya Chen", status: "On track", progress: 72, priority: "High", dueDate: "2026-12-20", recentActivity: "Homepage prototype approved by stakeholders." },
+      { name: "Billing API Migration", owner: "Jordan Lee", status: "At risk", progress: 48, priority: "High", dueDate: "2026-12-18", recentActivity: "Load testing found a latency issue to resolve." },
+      { name: "Mobile Onboarding", owner: "Priya Patel", status: "Blocked", progress: 31, priority: "Medium", dueDate: "2027-01-09", recentActivity: "Waiting for final legal review of consent copy." },
+      { name: "Support Knowledge Base", owner: "Sam Rivera", status: "On track", progress: 86, priority: "Low", dueDate: "2026-12-15", recentActivity: "Twenty new help articles were published." }
+    ];
+
+    function statusClass(status) {
+      return status.toLowerCase().replaceAll(" ", "-");
+    }
+
+    function renderProjects(projects) {
+      const count = (status) => projects.filter((project) => project.status === status).length;
+      document.querySelector("#total-projects").textContent = projects.length;
+      document.querySelector("#on-track-projects").textContent = count("On track");
+      document.querySelector("#at-risk-projects").textContent = count("At risk");
+      document.querySelector("#blocked-projects").textContent = count("Blocked");
+
+      document.querySelector("#activity-list").innerHTML = projects
+        .map((project) => `<li><strong>${project.name}:</strong> ${project.recentActivity}</li>`)
+        .join("");
+
+      document.querySelector("#project-grid").innerHTML = projects.map((project) => `
+        <article class="project-card">
+          <div class="project-card-header">
+            <h3>${project.name}</h3>
+            <span class="badge status-${statusClass(project.status)}">${project.status}</span>
+          </div>
+          <p><strong>Owner:</strong> ${project.owner}</p>
+          <p><strong>Priority:</strong> <span class="badge priority-${project.priority.toLowerCase()}">${project.priority} priority</span></p>
+          <p><strong>Due date:</strong> <time datetime="${project.dueDate}">${project.dueDate}</time></p>
+          <div class="progress-row">
+            <span>Progress</span><strong>${project.progress}%</strong>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-label="${project.name} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${project.progress}">
+            <span style="width: ${project.progress}%"></span>
+          </div>
+          <p class="recent-activity"><strong>Recent activity:</strong> ${project.recentActivity}</p>
+        </article>`).join("");
+      document.querySelector("#status-message").textContent = "";
+    }
+
+    fetch("project-data.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Project data could not be loaded.");
+        return response.json();
+      })
+      .then((data) => renderProjects(data.projects))
+      .catch(() => {
+        renderProjects(fallbackProjects);
+        document.querySelector("#status-message").textContent = "Showing built-in sample data because project-data.json could not be loaded.";
+      });
+  </script>
+</body>
+</html>
